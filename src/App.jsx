@@ -9,6 +9,8 @@ import CableList from './components/CableList';
 import JBList from './components/JBList';
 import PanelList from './components/PanelList';
 import SkidList from './components/SkidList';
+import MountingTypicalList from './components/MountingTypicalList';
+import MTOView from './components/MTOView';
 import CoordinatedView from './components/CoordinatedView';
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
       case 'jbs': return <JBList />;
       case 'panels': return <PanelList />;
       case 'skids': return <SkidList />;
+      case 'typical_mountings': return <MountingTypicalList />;
+      case 'mto': return <MTOView />;
       case 'coordinated': return <CoordinatedView />;
       default: return <Dashboard />;
     }

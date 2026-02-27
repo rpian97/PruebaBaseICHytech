@@ -9,6 +9,8 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
         { id: 'jbs', label: 'Cajas de Conexión (JB)' },
         { id: 'panels', label: 'Paneles' },
         { id: 'skids', label: 'Skids' },
+        { id: 'typical_mountings', label: 'Típicos de Montaje' },
+        { id: 'mto', label: 'Cómputo de Materiales (MTO)' },
         { id: 'coordinated', label: 'Listado Coordinado' },
     ];
 

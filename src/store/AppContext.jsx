@@ -17,8 +17,21 @@ const initialInstruments = [
     pidSheet: 'PID-001',
     observaciones: 'Calibración anual requerida',
     signalId: '1',
+    mountingTypicalId: '1',
     datasheet: { range: '0-100 m3/h', accuracy: '0.5%' }
   },
+];
+
+const initialMountingTypicals = [
+  {
+    id: '1',
+    name: 'Típico Soporte a Cañería',
+    materials: [
+      { itm: '1', description: 'Tubo de acero 1/2"', brand: 'Tenaris', model: 'Sch 80', quantity: 2, unit: 'm' },
+      { itm: '2', description: 'Válvula de aguja 1/2"', brand: 'Swagelok', model: 'N-Series', quantity: 1, unit: 'u' },
+      { itm: '3', description: 'Fitting 1/2" NPT-OD', brand: 'Swagelok', model: 'SS-810-1-8', quantity: 2, unit: 'u' }
+    ]
+  }
 ];
 
 const initialSignals = [
@@ -117,6 +130,11 @@ export const AppProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : initialSkids;
   });
 
+  const [mountingTypicals, setMountingTypicals] = useState(() => {
+    const saved = localStorage.getItem('mountingTypicals');
+    return saved ? JSON.parse(saved) : initialMountingTypicals;
+  });
+
   useEffect(() => {
     localStorage.setItem('instruments', JSON.stringify(instruments));
   }, [instruments]);
@@ -141,13 +159,18 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem('skids', JSON.stringify(skids));
   }, [skids]);
 
+  useEffect(() => {
+    localStorage.setItem('mountingTypicals', JSON.stringify(mountingTypicals));
+  }, [mountingTypicals]);
+
   const value = {
     instruments, setInstruments,
     signals, setSignals,
     cables, setCables,
     junctionBoxes, setJunctionBoxes,
     panels, setPanels,
-    skids, setSkids
+    skids, setSkids,
+    mountingTypicals, setMountingTypicals
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

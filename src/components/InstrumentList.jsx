@@ -3,8 +3,12 @@ import { useAppContext } from '../store/AppContext';
 import DatasheetEditor from './DatasheetEditor';
 
 const InstrumentList = () => {
-    const { instruments, setInstruments, skids } = useAppContext();
+    const { instruments, setInstruments, skids, mountingTypicals } = useAppContext();
     const [editingId, setEditingId] = useState(null);
+
+    const updateInstrumentTypical = (id, mountingTypicalId) => {
+        setInstruments(instruments.map(i => i.id === id ? { ...i, mountingTypicalId } : i));
+    };
 
     const deleteInstrument = (id) => {
         setInstruments(instruments.filter(i => i.id !== id));
@@ -52,6 +56,7 @@ const InstrumentList = () => {
                             <th>Área / Skid</th>
                             <th>Dimensiones / Rating</th>
                             <th>Proveedor</th>
+                            <th>Típico de Montaje</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -66,6 +71,18 @@ const InstrumentList = () => {
                                 <td>{inst.areaSkid}</td>
                                 <td>{inst.dimension} {inst.rating ? `/ ${inst.rating}` : ''}</td>
                                 <td>{inst.proveedor}</td>
+                                <td>
+                                    <select
+                                        value={inst.mountingTypicalId || ''}
+                                        onChange={(e) => updateInstrumentTypical(inst.id, e.target.value)}
+                                        className="select-inline"
+                                    >
+                                        <option value="">Sin Típico</option>
+                                        {mountingTypicals.map(t => (
+                                            <option key={t.id} value={t.id}>{t.name}</option>
+                                        ))}
+                                    </select>
+                                </td>
                                 <td>
                                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                                         <button className="btn btn-secondary" onClick={() => setEditingId(inst.id)}>Editar</button>
